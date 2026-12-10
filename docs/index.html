@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>zenkit — Minimalist AI agent kit for high-craft web UI</title>
+  <title>zenkit — High-craft web UI for AI coding agents</title>
   <meta name="description" content="Always-on code hygiene rules and eight modular skills for mobile-first web UI, UX, SEO metadata, WCAG AA accessibility, Core Web Vitals, and security." />
   <link rel="canonical" href="https://rgdlr.github.io/zenkit/" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-  <meta property="og:title" content="zenkit — Minimalist AI agent kit for high-craft web UI" />
+  <meta property="og:title" content="zenkit — High-craft web UI for AI coding agents" />
   <meta property="og:description" content="Always-on code hygiene rules and eight modular skills for mobile-first web UI, UX, SEO metadata, WCAG AA accessibility, Core Web Vitals, and security." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rgdlr.github.io/zenkit/" />
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/rgdlr/zenkit/main/assets/banner.jpg" />
   <meta property="og:image:alt" content="zenkit — Minimalist AI agent plugin for high-craft web UI" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="zenkit — Minimalist AI agent kit for high-craft web UI" />
+  <meta name="twitter:title" content="zenkit — High-craft web UI for AI coding agents" />
   <meta name="twitter:description" content="Always-on code hygiene rules and eight modular skills for mobile-first web UI, UX, SEO, accessibility, Core Web Vitals, and security." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/rgdlr/zenkit/main/assets/banner.jpg" />
   <style>
@@ -254,29 +254,27 @@
       border-bottom: 1px solid var(--hairline);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-secondary);
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-pill);
-      margin-bottom: 20px;
+    @media (min-width: 768px) {
+      .section {
+        padding-block: 84px;
+      }
+
+      .hero {
+        padding-top: 96px;
+        padding-bottom: 88px;
+      }
     }
 
     h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      font-size: clamp(2.125rem, 5vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       font-weight: 600;
     }
 
     h2 {
-      margin: 0 0 24px;
+      margin: 0 0 28px;
       font-size: 1.375rem;
       line-height: 1.25;
       letter-spacing: -0.02em;
@@ -284,10 +282,10 @@
     }
 
     .lead {
-      margin: 0 0 24px;
+      margin: 0 0 32px;
       font-size: 1.125rem;
       color: var(--ink-secondary);
-      max-width: 56ch;
+      max-width: 52ch;
     }
 
     .mode-switch {
@@ -296,7 +294,7 @@
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-pill);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .mode-button {
@@ -328,7 +326,7 @@
       background: var(--surface);
       border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-md);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .install-bar code {
@@ -367,7 +365,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
 
     .primary-cta {
@@ -375,7 +373,7 @@
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0 20px;
+      padding: 0 22px;
       border-radius: var(--radius-pill);
       background: var(--accent);
       color: var(--accent-ink);
@@ -406,26 +404,52 @@
       color: var(--ink);
     }
 
-    .preview-frame {
+    .pipeline-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
       background: var(--surface);
       border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-md);
       overflow: hidden;
     }
 
-    .preview-frame pre {
-      margin: 0;
-      padding: 20px;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .pipeline-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pipeline-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 768px) {
+      .pipeline-row {
+        grid-template-columns: 140px 1fr;
+        gap: 16px;
+        align-items: baseline;
+      }
+    }
+
+    .pipeline-scope {
       font-size: 0.875rem;
-      line-height: 1.65;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pipeline-chain {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
     }
 
     .feature-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px 24px;
+      gap: 36px 32px;
     }
 
     @media (min-width: 768px) {
@@ -435,9 +459,19 @@
     }
 
     .feature-item h3 {
-      margin: 0 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
       font-size: 1rem;
       font-weight: 600;
+    }
+
+    .feature-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     .feature-item p {
@@ -448,7 +482,7 @@
 
     .steps {
       display: grid;
-      gap: 20px;
+      gap: 24px;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -481,9 +515,33 @@
       color: var(--ink-secondary);
     }
 
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 14px 16px 14px 0;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .comparison-table th {
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+    }
+
     .faq-list details {
       border-top: 1px solid var(--hairline);
-      padding-block: 16px;
+      padding-block: 18px;
     }
 
     .faq-list details:last-child {
@@ -525,13 +583,13 @@
     }
 
     .closing p {
-      margin: 0 0 20px;
+      margin: 0 0 24px;
       color: var(--ink-secondary);
     }
 
     .site-footer {
       border-top: 1px solid var(--hairline);
-      padding-block: 32px;
+      padding-block: 36px;
       font-size: 0.875rem;
       color: var(--ink-secondary);
     }
@@ -603,8 +661,9 @@
       <div class="nav-menu" id="site-menu" role="dialog" aria-label="Menu" hidden>
         <nav class="nav-menu-panel" aria-label="Primary">
           <a href="#workflow">Workflow</a>
-          <a href="#skills">Skills</a>
+          <a href="#skills">Capabilities</a>
           <a href="#quick-start">Quick Start</a>
+          <a href="#modes">Install Modes</a>
           <a href="#faq">FAQ</a>
         </nav>
       </div>
@@ -614,9 +673,8 @@
   <main id="main">
     <section class="hero">
       <div class="container">
-        <span class="badge">v1.0.0 · Antigravity &amp; Claude Code · MIT</span>
-        <h1>Calm, high-craft web UI for AI coding agents.</h1>
-        <p class="lead">Always-on code hygiene rules and eight modular skills covering mobile-first layout, UX, SEO metadata, WCAG AA accessibility, Core Web Vitals, and security.</p>
+        <h1>High-craft web UI for AI coding agents.</h1>
+        <p class="lead">Code hygiene rules and eight modular skills for fast, accessible, mobile-first interfaces.</p>
         <div class="mode-switch" role="group" aria-label="Install mode">
           <button class="mode-button" type="button" data-command="npx skills add rgdlr/zenkit" aria-pressed="true">Skills only</button>
           <button class="mode-button" type="button" data-command="curl -fsSL https://raw.githubusercontent.com/rgdlr/zenkit/main/install.sh | bash" aria-pressed="false">Full plugin</button>
@@ -641,33 +699,65 @@
     <section class="section" id="workflow">
       <div class="container">
         <h2>Proportional Workflow</h2>
-        <div class="preview-frame">
-          <pre><code>targeted edit   zenkit-ui → zenkit-ux → zenkit-accessibility
-new landing     zenkit-landing → full pipeline
-production      ui → ux → metadata → accessibility → performance → audit → verify</code></pre>
-        </div>
+        <ul class="pipeline-list">
+          <li class="pipeline-row">
+            <span class="pipeline-scope">Targeted edits</span>
+            <span class="pipeline-chain">zenkit-ui → zenkit-ux → zenkit-accessibility</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-scope">Landing pages</span>
+            <span class="pipeline-chain">zenkit-landing → full pipeline</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-scope">Production</span>
+            <span class="pipeline-chain">ui → ux → metadata → accessibility → performance → audit → verify</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="section" id="skills">
       <div class="container">
-        <h2>Built for Craft</h2>
+        <h2>What zenkit Enforces</h2>
         <div class="feature-grid">
           <article class="feature-item">
-            <h3>Fixed 720px / 1080px Shell</h3>
-            <p>Uniform mobile-first layouts with 1px hairlines and zero unnecessary boxed cards.</p>
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="12" rx="2"/>
+                <path d="M3 8h14"/>
+              </svg>
+              <span>Fixed 720px / 1080px Shell</span>
+            </h3>
+            <p>Consistent mobile-first layouts with 1px hairlines.</p>
           </article>
           <article class="feature-item">
-            <h3>Zero-Comment Hygiene</h3>
-            <p>English-only codebase, semantic HTML, KISS, and SOLID without premature abstractions.</p>
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 6L3 10l4 4M13 6l4 4-4 4"/>
+              </svg>
+              <span>Zero-Comment Hygiene</span>
+            </h3>
+            <p>English symbols, semantic HTML, KISS, and SOLID.</p>
           </article>
           <article class="feature-item">
-            <h3>WCAG AA &amp; Metadata</h3>
-            <p>Native landmarks, keyboard focus traps, structured JSON-LD, and 1200×630 social previews.</p>
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="4.5" r="1.5"/>
+                <path d="M4.5 7.5h11M10 7.5v4.5l-2.5 5M10 12l2.5 5"/>
+              </svg>
+              <span>WCAG AA &amp; Metadata</span>
+            </h3>
+            <p>Keyboard focus control, JSON-LD, and 1200×630 previews.</p>
           </article>
           <article class="feature-item">
-            <h3>Core Web Vitals &amp; Audit</h3>
-            <p>Targets LCP &lt;= 2.5s, INP &lt;= 200ms, CLS &lt;= 0.1, plus a zero-dependency static security scan.</p>
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 2.5l6 2.5v4.5c0 3.8-2.5 6.8-6 8-3.5-1.2-6-4.2-6-8V5l6-2.5z"/>
+                <path d="M7.5 10l1.8 1.8 3.4-3.6"/>
+              </svg>
+              <span>Core Web Vitals &amp; Audit</span>
+            </h3>
+            <p>Strict LCP/INP/CLS targets and static security checks.</p>
           </article>
         </div>
       </div>
@@ -680,25 +770,57 @@ production      ui → ux → metadata → accessibility → performance → aud
           <li class="step">
             <span class="step-index">01</span>
             <div>
-              <h3>Install skills or full plugin</h3>
-              <p>Use <code>npx skills add rgdlr/zenkit</code> for skills only, or <code>install.sh</code> to include always-on rules.</p>
+              <h3>Install</h3>
+              <p>Pick skills only or the full plugin with always-on rules.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">02</span>
             <div>
-              <h3>Build with progressive disclosure</h3>
-              <p>Your agent loads only the skills needed for layout, UX, metadata, or landing pages.</p>
+              <h3>Build</h3>
+              <p>Your agent loads only the skills each task requires.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-index">03</span>
             <div>
-              <h3>Verify before shipping</h3>
-              <p>Run <code>quick-audit.sh</code> and <code>zenkit-verify</code> across 375px mobile and 1280px desktop viewports.</p>
+              <h3>Verify</h3>
+              <p>Run <code>quick-audit.sh</code> and <code>zenkit-verify</code> before shipping.</p>
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="section" id="modes">
+      <div class="container">
+        <h2>Install Modes</h2>
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Skills</th>
+                <th>AGENTS.md</th>
+                <th>Supported Agents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Skills only</td>
+                <td>8 skills</td>
+                <td>Optional</td>
+                <td>Any skills CLI agent</td>
+              </tr>
+              <tr>
+                <td>Full plugin</td>
+                <td>8 skills</td>
+                <td>Included</td>
+                <td>Antigravity, Claude, OpenCode, Codex, Pi, Cursor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -707,16 +829,16 @@ production      ui → ux → metadata → accessibility → performance → aud
         <h2>FAQ</h2>
         <div class="faq-list">
           <details>
-            <summary>Which AI coding agents are supported?</summary>
-            <p>Antigravity and Claude Code natively as plugins, plus OpenCode, OpenAI Codex CLI, Pi, and Cursor via skills and AGENTS.md.</p>
+            <summary>Which AI agents are supported?</summary>
+            <p>Antigravity and Claude Code natively, plus OpenCode, Codex CLI, Pi, and Cursor.</p>
           </details>
           <details>
-            <summary>Does zenkit-landing run on every UI edit?</summary>
-            <p>No. It activates only when building or redesigning a landing page from scratch, or when invoked explicitly.</p>
+            <summary>Does zenkit-landing run on every edit?</summary>
+            <p>No. It activates only when building a landing page or invoked directly.</p>
           </details>
           <details>
-            <summary>Can each project keep its own visual identity?</summary>
-            <p>Yes. Layout structure stays strict while palette, typography, and accent tokens adapt to each project.</p>
+            <summary>Can each project keep its own palette?</summary>
+            <p>Yes. Layout rules stay strict while colors and typography adapt per project.</p>
           </details>
         </div>
       </div>
@@ -725,7 +847,7 @@ production      ui → ux → metadata → accessibility → performance → aud
     <section class="section closing">
       <div class="container">
         <h2>Ship calmer interfaces.</h2>
-        <p>Open source under the MIT License. Ready for your next tool, package, or web app.</p>
+        <p>Open source under the MIT License.</p>
         <div class="actions">
           <a class="primary-cta" href="https://github.com/rgdlr/zenkit" target="_blank" rel="noopener noreferrer">Get zenkit on GitHub</a>
         </div>
@@ -735,7 +857,7 @@ production      ui → ux → metadata → accessibility → performance → aud
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>MIT License · Built by rgdlr</span>
+      <span>v1.0.0 · MIT License · Built by rgdlr</span>
       <div class="footer-links">
         <a href="https://github.com/rgdlr/zenkit" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/rgdlr/zenkit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
