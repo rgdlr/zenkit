@@ -416,33 +416,40 @@
 
     .pipeline-row {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 6px;
-      padding: 16px 20px;
+      grid-template-columns: 32px 1fr;
+      gap: 4px 12px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
     }
 
     .pipeline-row:last-child {
       border-bottom: none;
     }
 
-    @media (min-width: 768px) {
-      .pipeline-row {
-        grid-template-columns: 140px 1fr;
-        gap: 16px;
-        align-items: baseline;
-      }
+    .pipeline-step {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .pipeline-scope {
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
       font-weight: 600;
       color: var(--ink);
     }
 
-    .pipeline-chain {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8125rem;
+    .pipeline-detail {
+      grid-column: 2;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .pipeline-note {
+      margin: 14px 0 0;
+      font-size: 0.875rem;
       color: var(--ink-secondary);
     }
 
@@ -699,20 +706,39 @@
     <section class="section" id="workflow">
       <div class="container">
         <h2>Proportional Workflow</h2>
-        <ul class="pipeline-list">
+        <ol class="pipeline-list">
           <li class="pipeline-row">
-            <span class="pipeline-scope">Targeted edits</span>
-            <span class="pipeline-chain">zenkit-ui → zenkit-ux → zenkit-accessibility</span>
+            <span class="pipeline-step">01</span>
+            <span class="pipeline-scope">zenkit-landing</span>
+            <span class="pipeline-detail">Structure and section blueprint (landing pages only)</span>
           </li>
           <li class="pipeline-row">
-            <span class="pipeline-scope">Landing pages</span>
-            <span class="pipeline-chain">zenkit-landing → full pipeline</span>
+            <span class="pipeline-step">02</span>
+            <span class="pipeline-scope">zenkit-ui &amp; zenkit-ux</span>
+            <span class="pipeline-detail">Fixed 720px/1080px shell, calm states, and instant feedback</span>
           </li>
           <li class="pipeline-row">
-            <span class="pipeline-scope">Production</span>
-            <span class="pipeline-chain">ui → ux → metadata → accessibility → performance → audit → verify</span>
+            <span class="pipeline-step">03</span>
+            <span class="pipeline-scope">zenkit-metadata</span>
+            <span class="pipeline-detail">Per-route SEO, Open Graph, and JSON-LD</span>
           </li>
-        </ul>
+          <li class="pipeline-row">
+            <span class="pipeline-step">04</span>
+            <span class="pipeline-scope">zenkit-accessibility</span>
+            <span class="pipeline-detail">WCAG AA contrast, landmarks, and keyboard focus</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-step">05</span>
+            <span class="pipeline-scope">zenkit-performance</span>
+            <span class="pipeline-detail">Core Web Vitals, code splitting, and media budgets</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-step">06</span>
+            <span class="pipeline-scope">zenkit-audit &amp; zenkit-verify</span>
+            <span class="pipeline-detail">Security scan, clean build, and viewport QA</span>
+          </li>
+        </ol>
+        <p class="pipeline-note">Targeted component edits run <code>zenkit-ui</code>, <code>zenkit-ux</code>, and <code>zenkit-accessibility</code> only.</p>
       </div>
     </section>
 
