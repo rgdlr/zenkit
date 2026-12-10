@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/banner.jpg" alt="zenkit — Minimalist AI agent plugin for high-craft web UI" width="100%" />
+<img src="./docs/assets/banner.jpg" alt="zenkit — Minimalist AI agent plugin for high-craft web UI" width="100%" />
 
 <br />
 <br />

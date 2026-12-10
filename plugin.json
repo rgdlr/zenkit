@@ -1,7 +1,7 @@
 {
   "name": "zenkit",
   "version": "1.0.0",
-  "logo": "assets/logo.svg",
+  "logo": "docs/assets/logo.svg",
   "author": "rgdlr",
   "homepage": "https://github.com/rgdlr/zenkit",
   "repository": {

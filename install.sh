@@ -132,10 +132,11 @@ install_antigravity() {
   local src="$1"
   local dest=".agents/plugins/zenkit"
   [[ "$SCOPE" == "global" ]] && dest="$HOME/.gemini/config/plugins/zenkit"
-  run_cmd mkdir -p "$dest"
+  run_cmd mkdir -p "$dest/docs"
   run_cmd cp "$src/plugin.json" "$dest/"
-  run_cmd rm -rf "$dest/rules" "$dest/skills" "$dest/assets"
-  run_cmd cp -R "$src/rules" "$src/skills" "$src/assets" "$dest/"
+  run_cmd rm -rf "$dest/rules" "$dest/skills" "$dest/docs/assets"
+  run_cmd cp -R "$src/rules" "$src/skills" "$dest/"
+  run_cmd cp -R "$src/docs/assets" "$dest/docs/"
   echo "  installed Antigravity plugin -> $dest"
 }
 
