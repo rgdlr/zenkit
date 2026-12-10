@@ -1,0 +1,11 @@
+{
+  "name": "zenkit",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "author": "rgdlr",
+  "homepage": "https://github.com/rgdlr/zenkit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rgdlr/zenkit"
+  }
+}

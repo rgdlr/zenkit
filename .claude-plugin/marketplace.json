@@ -1,0 +1,14 @@
+{
+  "name": "zenkit-marketplace",
+  "owner": {
+    "name": "rgdlr"
+  },
+  "plugins": [
+    {
+      "name": "zenkit",
+      "source": "./",
+      "description": "Minimalist AI agent plugin for high-craft mobile-first web interfaces, accessibility, performance, and security.",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "zenkit",
+  "version": "1.0.0",
+  "description": "Minimalist AI agent plugin for high-craft mobile-first web interfaces, accessibility, performance, and security.",
+  "author": {
+    "name": "rgdlr",
+    "url": "https://github.com/rgdlr"
+  },
+  "homepage": "https://github.com/rgdlr/zenkit",
+  "repository": "https://github.com/rgdlr/zenkit",
+  "license": "MIT",
+  "skills": "./skills/"
+}
