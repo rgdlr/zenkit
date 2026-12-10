@@ -66,24 +66,6 @@ Claude Code native marketplace:
 | **Code Hygiene** | English-only codebase, zero explanatory comments, semantic HTML, **KISS**, and **SOLID** without premature abstractions. |
 | **Verifiable Quality** | Complete metadata, **WCAG AA** accessibility, **Core Web Vitals** (`LCP`, `INP`, `CLS`), static security audit, and final QA verification. |
 
-## Workflow
-
-`zenkit` applies skills proportionally to the scope of work:
-
-```mermaid
-flowchart LR
-    A["zenkit-ui<br/>Layout & tokens"] --> B["zenkit-ux<br/>Flow & states"]
-    B --> C["zenkit-metadata<br/>SEO & Open Graph"]
-    C --> D["zenkit-accessibility<br/>WCAG AA & keyboard"]
-    D --> E["zenkit-performance<br/>Core Web Vitals"]
-    E --> F["zenkit-audit<br/>Security & sinks"]
-    F --> G["zenkit-verify<br/>Build & final QA"]
-```
-
-- **Targeted UI or component edits**: `zenkit-ui` → `zenkit-ux` → `zenkit-accessibility`.
-- **New pages or production readiness**: full pipeline from `zenkit-ui` through `zenkit-verify`.
-- **Landing pages**: start with `zenkit-landing`, then follow the full pipeline.
-
 ## What's Included
 
 | Component | Responsibility | Reference |
@@ -97,6 +79,24 @@ flowchart LR
 | **`zenkit-performance`** | `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, code splitting, responsive media, fonts, and caching. | [`SKILL.md`](./skills/zenkit-performance/SKILL.md) |
 | **`zenkit-audit`** | XSS prevention, CSP/security headers, CORS, safe external links, dependency audit, and zero-dependency static scanner. | [`SKILL.md`](./skills/zenkit-audit/SKILL.md) · [`quick-audit.sh`](./skills/zenkit-audit/scripts/quick-audit.sh) |
 | **`zenkit-verify`** | Final QA gate: clean build, zero console errors, responsive check (`375px` / `1280px`), light/dark themes, and interactive states. | [`SKILL.md`](./skills/zenkit-verify/SKILL.md) |
+
+## Workflow
+
+`zenkit` applies skills proportionally to the scope of work:
+
+```mermaid
+flowchart TD
+    A["zenkit-ui · Layout & tokens"] --> B["zenkit-ux · Flow & states"]
+    B --> C["zenkit-metadata · SEO & Open Graph"]
+    C --> D["zenkit-accessibility · WCAG AA & keyboard"]
+    D --> E["zenkit-performance · Core Web Vitals"]
+    E --> F["zenkit-audit · Security & sinks"]
+    F --> G["zenkit-verify · Build & final QA"]
+```
+
+- **Targeted UI or component edits**: `zenkit-ui` → `zenkit-ux` → `zenkit-accessibility`.
+- **New pages or production readiness**: full pipeline from `zenkit-ui` through `zenkit-verify`.
+- **Landing pages**: start with `zenkit-landing`, then follow the full pipeline.
 
 <br />
 <br />
