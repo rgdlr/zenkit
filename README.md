@@ -18,8 +18,6 @@
 
 </div>
 
----
-
 ## Install
 
 **Skills only** (works across compatible AI agents):
@@ -58,8 +56,6 @@ Claude Code native marketplace:
 
 </details>
 
----
-
 ## Principles
 
 `zenkit` pairs always-on code hygiene rules with on-demand modular skills so every interface stays structurally consistent while adapting its visual identity to each project.
@@ -69,8 +65,6 @@ Claude Code native marketplace:
 | **Craft & Structure** | Fixed centered containers (`720px` / `1080px`), mobile-first ergonomics (`min-height: 100dvh`), clean typography, `1px` hairlines, and no unnecessary boxed cards. |
 | **Code Hygiene** | English-only codebase, zero explanatory comments, semantic HTML, **KISS**, and **SOLID** without premature abstractions. |
 | **Verifiable Quality** | Complete metadata, **WCAG AA** accessibility, **Core Web Vitals** (`LCP`, `INP`, `CLS`), static security audit, and final QA verification. |
-
----
 
 ## Workflow
 
@@ -89,8 +83,6 @@ flowchart LR
 - **Targeted UI or component edits**: `zenkit-ui` → `zenkit-ux` → `zenkit-accessibility`.
 - **New pages or production readiness**: full pipeline from `zenkit-ui` through `zenkit-verify`.
 
----
-
 ## What's Included
 
 | Component | Responsibility | Reference |
@@ -104,7 +96,8 @@ flowchart LR
 | **`zenkit-audit`** | XSS prevention, CSP/security headers, CORS, safe external links, dependency audit, and zero-dependency static scanner. | [`SKILL.md`](./skills/zenkit-audit/SKILL.md) · [`quick-audit.sh`](./skills/zenkit-audit/scripts/quick-audit.sh) |
 | **`zenkit-verify`** | Final QA gate: clean build, zero console errors, responsive check (`375px` / `1280px`), light/dark themes, and interactive states. | [`SKILL.md`](./skills/zenkit-verify/SKILL.md) |
 
----
+<br />
+<br />
 
 <div align="center">
   <sub>Released under the <a href="./LICENSE">MIT License</a> · <a href="https://github.com/rgdlr/zenkit">rgdlr/zenkit</a></sub>
