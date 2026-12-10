@@ -5,8 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>tool-name — Short value proposition</title>
   <meta name="description" content="Concise 120-155 character description of your developer tool or npm package for search engines and link previews." />
+  <link rel="canonical" href="https://example.com/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="tool-name — Short value proposition" />
+  <meta property="og:description" content="Concise 120-155 character description of your developer tool or npm package." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://example.com/og.png" />
+  <meta property="og:image:alt" content="tool-name preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="tool-name — Short value proposition" />
+  <meta name="twitter:description" content="Concise 120-155 character description of your developer tool or npm package." />
+  <meta name="twitter:image" content="https://example.com/og.png" />
   <style>
     :root {
       --container-sm: 720px;
@@ -45,6 +57,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 72px;
     }
 
     body {
@@ -58,6 +71,11 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .skip-link {
       position: absolute;
       left: -9999px;
@@ -67,6 +85,7 @@
       color: var(--bg);
       border-radius: var(--radius-sm);
       z-index: 100;
+      text-decoration: none;
     }
 
     .skip-link:focus {
@@ -97,6 +116,7 @@
     }
 
     .header-inner {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -107,37 +127,115 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--ink);
       text-decoration: none;
     }
 
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: var(--radius-pill);
-      background: var(--accent);
+    .brand-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
 
-    .nav-links {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 8px;
     }
 
-    .nav-links a {
+    .header-link {
       font-size: 0.875rem;
       color: var(--ink-secondary);
       text-decoration: none;
       min-height: 44px;
+      padding-inline: 8px;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
     }
 
-    .nav-links a:hover {
+    .header-link:hover {
       color: var(--ink);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle[aria-expanded="true"] {
+      background: var(--surface);
+    }
+
+    .nav-menu[hidden] {
+      display: none;
+    }
+
+    .nav-menu {
+      position: fixed;
+      inset: 56px 0 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.32);
+      overscroll-behavior: contain;
+    }
+
+    .nav-menu-panel {
+      background: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px var(--gutter-mobile) 20px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .nav-menu-panel a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 10px;
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .nav-menu-panel a:hover {
+      background: var(--surface);
+    }
+
+    @media (min-width: 768px) {
+      .nav-menu {
+        position: absolute;
+        inset: calc(100% + 8px) var(--gutter-desktop) auto auto;
+        background: transparent;
+      }
+
+      .nav-menu-panel {
+        width: 220px;
+        padding: 6px;
+        border: 1px solid var(--hairline-strong);
+        border-radius: var(--radius-md);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      }
+
+      .nav-menu-panel a {
+        min-height: 40px;
+        font-size: 0.875rem;
+      }
     }
 
     .section {
@@ -160,6 +258,7 @@
       padding: 4px 10px;
       font-size: 0.75rem;
       font-weight: 500;
+      font-variant-numeric: tabular-nums;
       color: var(--ink-secondary);
       background: var(--surface);
       border: 1px solid var(--hairline);
@@ -204,7 +303,7 @@
 
     .install-bar code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       overflow-x: auto;
       white-space: nowrap;
     }
@@ -218,10 +317,16 @@
       background: var(--bg);
       color: var(--ink);
       font: inherit;
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       font-weight: 500;
       cursor: pointer;
-      transition: transform 0.15s var(--ease-spring), border-color 0.2s ease;
+      flex-shrink: 0;
+      transition: transform 0.15s var(--ease-spring), border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-button[data-copied="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .copy-button:active {
@@ -260,6 +365,7 @@
     .secondary-link {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       min-height: 44px;
       color: var(--ink-secondary);
       text-decoration: none;
@@ -274,12 +380,23 @@
       background: var(--surface);
       border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-md);
-      padding: 20px;
-      overflow-x: auto;
+      overflow: hidden;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px 8px 16px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
     }
 
     .preview-frame pre {
       margin: 0;
+      padding: 16px 20px;
+      overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.875rem;
       line-height: 1.6;
@@ -309,6 +426,65 @@
       color: var(--ink-secondary);
     }
 
+    .steps {
+      display: grid;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .step-index {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .step h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 12px 16px 12px 0;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .comparison-table th {
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+    }
+
     .faq-list details {
       border-top: 1px solid var(--hairline);
       padding-block: 16px;
@@ -326,6 +502,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-list summary::after {
+      content: '+';
+      font-size: 1.125rem;
+      line-height: 1;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .faq-list details[open] summary::after {
+      content: '−';
+      color: var(--accent);
     }
 
     .faq-list p {
@@ -389,14 +583,33 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="currentColor"/>
+          <circle cx="17" cy="7" r="2" fill="var(--accent)"/>
+        </svg>
         <span>tool-name</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/owner/repo" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
+      <div class="header-actions">
+        <a class="header-link" href="https://github.com/owner/repo" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h14M3 14h14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="nav-menu" id="site-menu" role="dialog" aria-label="Menu" hidden>
+        <nav class="nav-menu-panel" aria-label="Primary">
+          <a href="#preview">Preview</a>
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://www.npmjs.com/package/tool-name" target="_blank" rel="noopener noreferrer">npm</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -422,7 +635,11 @@
       <div class="container">
         <h2>Quick Preview</h2>
         <div class="preview-frame">
-          <pre><code>import { run } from 'tool-name';
+          <div class="preview-header">
+            <span>example.ts</span>
+            <button class="copy-button" type="button" data-copy-target="preview-code">Copy</button>
+          </div>
+          <pre><code id="preview-code">import { run } from 'tool-name';
 
 const result = await run({ strict: true });
 console.log(result.summary);</code></pre>
@@ -474,20 +691,65 @@ console.log(result.summary);</code></pre>
   </footer>
 
   <script>
-    const copyButton = document.querySelector('[data-copy-target]');
+    const copyButtons = document.querySelectorAll('[data-copy-target]');
     const copyStatus = document.getElementById('copy-status');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const siteMenu = document.getElementById('site-menu');
 
-    if (copyButton && copyStatus) {
-      copyButton.addEventListener('click', async () => {
-        const target = document.getElementById(copyButton.dataset.copyTarget);
+    copyButtons.forEach((button) => {
+      button.addEventListener('click', async () => {
+        const target = document.getElementById(button.dataset.copyTarget);
         if (!target || !navigator.clipboard) return;
-        await navigator.clipboard.writeText(target.textContent.trim());
-        copyButton.textContent = 'Copied';
-        copyStatus.textContent = 'Install command copied to clipboard';
-        setTimeout(() => {
-          copyButton.textContent = 'Copy';
-          copyStatus.textContent = '';
-        }, 1600);
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          button.textContent = 'Copied';
+          button.dataset.copied = 'true';
+          if (copyStatus) copyStatus.textContent = 'Copied to clipboard';
+          setTimeout(() => {
+            button.textContent = 'Copy';
+            delete button.dataset.copied;
+            if (copyStatus) copyStatus.textContent = '';
+          }, 1600);
+        } catch {
+          if (copyStatus) copyStatus.textContent = 'Copy failed';
+        }
+      });
+    });
+
+    if (menuToggle && siteMenu) {
+      const closeMenu = () => {
+        siteMenu.hidden = true;
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.focus();
+      };
+
+      menuToggle.addEventListener('click', () => {
+        if (siteMenu.hidden) {
+          siteMenu.hidden = false;
+          menuToggle.setAttribute('aria-expanded', 'true');
+          const firstLink = siteMenu.querySelector('a');
+          if (firstLink) firstLink.focus();
+        } else {
+          closeMenu();
+        }
+      });
+
+      siteMenu.addEventListener('click', (event) => {
+        if (event.target === siteMenu || event.target.closest('a')) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!siteMenu.hidden && !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !siteMenu.hidden) {
+          closeMenu();
+        }
       });
     }
   </script>
