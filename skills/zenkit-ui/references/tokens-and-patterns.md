@@ -102,6 +102,10 @@ h1, h2 {
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--hairline);
 }
+
+html {
+  scroll-padding-top: 72px;
+}
 ```
 
 ## Motion
