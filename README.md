@@ -82,6 +82,7 @@ flowchart LR
 
 - **Targeted UI or component edits**: `zenkit-ui` → `zenkit-ux` → `zenkit-accessibility`.
 - **New pages or production readiness**: full pipeline from `zenkit-ui` through `zenkit-verify`.
+- **Landing pages**: start with `zenkit-landing`, then follow the full pipeline.
 
 ## What's Included
 
@@ -89,6 +90,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **Global Rules** | Code hygiene (English, zero narrative comments, semantics, KISS/SOLID) and proportional workflow order. | [`rules/AGENTS.md`](./rules/AGENTS.md) |
 | **`zenkit-ui`** | Uniform shell, fixed widths (`720px`/`1080px`), mobile-first ergonomics, subpages/menus, and adaptable design tokens. | [`SKILL.md`](./skills/zenkit-ui/SKILL.md) · [`tokens`](./skills/zenkit-ui/references/tokens-and-patterns.md) |
+| **`zenkit-landing`** | Recognizable dev-tool & npm package landing pages with canonical sections, adaptable `--accent`, and starter template. | [`SKILL.md`](./skills/zenkit-landing/SKILL.md) · [`blueprint`](./skills/zenkit-landing/references/section-blueprint.md) · [`template`](./skills/zenkit-landing/resources/landing-template.html) |
 | **`zenkit-ux`** | Instant feedback, calm states, perceived speed, double-submit prevention, and touch responsiveness. | [`SKILL.md`](./skills/zenkit-ux/SKILL.md) |
 | **`zenkit-metadata`** | `<html lang>`, viewport, per-route SEO, Open Graph, Twitter/X Cards, JSON-LD, and `1200×630` social previews. | [`SKILL.md`](./skills/zenkit-metadata/SKILL.md) |
 | **`zenkit-accessibility`** | Native HTML first, skip links, accessible forms, minimal ARIA, keyboard focus management, and `prefers-reduced-motion`. | [`SKILL.md`](./skills/zenkit-accessibility/SKILL.md) |

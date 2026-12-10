@@ -12,3 +12,4 @@ Apply `zenkit` skills proportionally to the scope of work:
 
 - **Targeted UI/component edits**: Apply `zenkit-ui`, `zenkit-ux`, and `zenkit-accessibility`.
 - **Full pages, new routes, or production readiness**: Apply `zenkit-ui` and `zenkit-ux` during implementation, then `zenkit-metadata`, `zenkit-accessibility`, `zenkit-performance`, `zenkit-audit`, and `zenkit-verify` before final verification and response.
+- **Landing pages**: Start with `zenkit-landing` when building or redesigning a landing page from scratch, then follow the full pipeline.
