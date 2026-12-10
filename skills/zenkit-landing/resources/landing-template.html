@@ -4,20 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>tool-name — Short value proposition</title>
-  <meta name="description" content="Concise 120-155 character description of your developer tool or npm package for search engines and link previews." />
+  <meta name="description" content="Concise 120-155 character description of your developer tool, package, or product for search engines and link previews." />
   <link rel="canonical" href="https://example.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <meta property="og:title" content="tool-name — Short value proposition" />
-  <meta property="og:description" content="Concise 120-155 character description of your developer tool or npm package." />
+  <meta property="og:description" content="Concise 120-155 character description of your developer tool, package, or product." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://example.com/" />
   <meta property="og:image" content="https://example.com/og.png" />
   <meta property="og:image:alt" content="tool-name preview" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="tool-name — Short value proposition" />
-  <meta name="twitter:description" content="Concise 120-155 character description of your developer tool or npm package." />
+  <meta name="twitter:description" content="Concise 120-155 character description of your developer tool, package, or product." />
   <meta name="twitter:image" content="https://example.com/og.png" />
   <style>
     :root {
@@ -253,29 +253,27 @@
       border-bottom: 1px solid var(--hairline);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-secondary);
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-pill);
-      margin-bottom: 20px;
+    @media (min-width: 768px) {
+      .section {
+        padding-block: 84px;
+      }
+
+      .hero {
+        padding-top: 96px;
+        padding-bottom: 88px;
+      }
     }
 
     h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      font-size: clamp(2.125rem, 5vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       font-weight: 600;
     }
 
     h2 {
-      margin: 0 0 24px;
+      margin: 0 0 28px;
       font-size: 1.375rem;
       line-height: 1.25;
       letter-spacing: -0.02em;
@@ -283,10 +281,10 @@
     }
 
     .lead {
-      margin: 0 0 28px;
+      margin: 0 0 32px;
       font-size: 1.125rem;
       color: var(--ink-secondary);
-      max-width: 56ch;
+      max-width: 52ch;
     }
 
     .install-bar {
@@ -298,7 +296,7 @@
       background: var(--surface);
       border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-md);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .install-bar code {
@@ -337,7 +335,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
 
     .primary-cta {
@@ -345,7 +343,7 @@
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0 20px;
+      padding: 0 22px;
       border-radius: var(--radius-pill);
       background: var(--accent);
       color: var(--accent-ink);
@@ -395,17 +393,17 @@
 
     .preview-frame pre {
       margin: 0;
-      padding: 16px 20px;
+      padding: 20px;
       overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.875rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .feature-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px 24px;
+      gap: 36px 32px;
     }
 
     @media (min-width: 768px) {
@@ -415,9 +413,19 @@
     }
 
     .feature-item h3 {
-      margin: 0 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
       font-size: 1rem;
       font-weight: 600;
+    }
+
+    .feature-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     .feature-item p {
@@ -428,7 +436,7 @@
 
     .steps {
       display: grid;
-      gap: 20px;
+      gap: 24px;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -474,7 +482,7 @@
 
     .comparison-table th,
     .comparison-table td {
-      padding: 12px 16px 12px 0;
+      padding: 14px 16px 14px 0;
       text-align: left;
       border-bottom: 1px solid var(--hairline);
     }
@@ -487,7 +495,7 @@
 
     .faq-list details {
       border-top: 1px solid var(--hairline);
-      padding-block: 16px;
+      padding-block: 18px;
     }
 
     .faq-list details:last-child {
@@ -530,7 +538,7 @@
 
     .site-footer {
       border-top: 1px solid var(--hairline);
-      padding-block: 32px;
+      padding-block: 36px;
       font-size: 0.875rem;
       color: var(--ink-secondary);
     }
@@ -605,7 +613,7 @@
       <div class="nav-menu" id="site-menu" role="dialog" aria-label="Menu" hidden>
         <nav class="nav-menu-panel" aria-label="Primary">
           <a href="#preview">Preview</a>
-          <a href="#features">Features</a>
+          <a href="#features">Capabilities</a>
           <a href="#faq">FAQ</a>
           <a href="https://www.npmjs.com/package/tool-name" target="_blank" rel="noopener noreferrer">npm</a>
         </nav>
@@ -616,9 +624,8 @@
   <main id="main">
     <section class="hero">
       <div class="container">
-        <span class="badge">v1.0.0 · Zero dependencies</span>
-        <h1>Do one thing fast and cleanly.</h1>
-        <p class="lead">A concise, factual explanation of what this npm package or CLI tool solves and why developers adopt it.</p>
+        <h1>Fast, predictable output from day one.</h1>
+        <p class="lead">Zero-dependency TypeScript utility built for Node.js, Bun, and edge runtimes.</p>
         <div class="install-bar">
           <code id="install-command">npm install tool-name</code>
           <button class="copy-button" type="button" data-copy-target="install-command">Copy</button>
@@ -633,7 +640,7 @@
 
     <section class="section" id="preview">
       <div class="container">
-        <h2>Quick Preview</h2>
+        <h2>Usage</h2>
         <div class="preview-frame">
           <div class="preview-header">
             <span>example.ts</span>
@@ -641,23 +648,32 @@
           </div>
           <pre><code id="preview-code">import { run } from 'tool-name';
 
-const result = await run({ strict: true });
-console.log(result.summary);</code></pre>
+const result = await run({ strict: true });</code></pre>
         </div>
       </div>
     </section>
 
     <section class="section" id="features">
       <div class="container">
-        <h2>Built for clarity</h2>
+        <h2>Capabilities</h2>
         <div class="feature-grid">
           <article class="feature-item">
-            <h3>Minimal footprint</h3>
-            <p>Ships tree-shakeable ESM with zero runtime dependencies.</p>
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 2L4 11h6l-1 7 7-9h-6l1-7z"/>
+              </svg>
+              <span>Zero runtime bloat</span>
+            </h3>
+            <p>Tree-shakeable ESM with no external dependencies.</p>
           </article>
           <article class="feature-item">
-            <h3>Strict types</h3>
-            <p>Full TypeScript definitions and predictable return values.</p>
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 6L3 10l4 4M13 6l4 4-4 4"/>
+              </svg>
+              <span>Typed end to end</span>
+            </h3>
+            <p>Strict TypeScript definitions and predictable errors.</p>
           </article>
         </div>
       </div>
@@ -668,8 +684,8 @@ console.log(result.summary);</code></pre>
         <h2>FAQ</h2>
         <div class="faq-list">
           <details>
-            <summary>Does it support Node.js and edge runtimes?</summary>
-            <p>Yes. Standard Web APIs and ESM exports work across Node.js, Bun, Deno, and edge workers.</p>
+            <summary>Which runtimes are supported?</summary>
+            <p>Node.js 18+, Bun, Deno, and standard Web API edge workers.</p>
           </details>
           <details>
             <summary>What license does it use?</summary>
@@ -682,7 +698,7 @@ console.log(result.summary);</code></pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>MIT License · Built by rgdlr</span>
+      <span>v1.0.0 · MIT License · Built by rgdlr</span>
       <div class="footer-links">
         <a href="https://github.com/owner/repo" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.npmjs.com/package/tool-name" target="_blank" rel="noopener noreferrer">npm</a>
