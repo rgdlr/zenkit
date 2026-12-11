@@ -29,8 +29,8 @@
       --surface-glass: rgba(255, 255, 255, 0.82);
       --ink: #1d1d1f;
       --ink-secondary: #6e6e73;
-      --hairline: rgba(0, 0, 0, 0.08);
-      --hairline-strong: rgba(0, 0, 0, 0.14);
+      --hairline: rgba(0, 0, 0, 0.07);
+      --hairline-strong: rgba(0, 0, 0, 0.12);
       --accent: #0071e3;
       --accent-ink: #ffffff;
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -96,12 +96,14 @@
       width: 100%;
       max-width: var(--container-sm);
       margin-inline: auto;
-      padding-inline: var(--gutter-mobile);
+      padding-left: max(var(--gutter-mobile), env(safe-area-inset-left));
+      padding-right: max(var(--gutter-mobile), env(safe-area-inset-right));
     }
 
     @media (min-width: 768px) {
       .container {
-        padding-inline: var(--gutter-desktop);
+        padding-left: max(var(--gutter-desktop), env(safe-area-inset-left));
+        padding-right: max(var(--gutter-desktop), env(safe-area-inset-right));
       }
     }
 
@@ -248,9 +250,25 @@
     }
 
     .hero {
+      position: relative;
+      overflow: hidden;
       padding-top: 72px;
       padding-bottom: 72px;
       border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -120px 0 auto;
+      height: 360px;
+      background: radial-gradient(55% 60% at 50% 25%, var(--accent), transparent 70%);
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    .hero > .container {
+      position: relative;
     }
 
     @media (min-width: 768px) {
@@ -281,10 +299,16 @@
     }
 
     .lead {
-      margin: 0 0 32px;
+      margin: 0 0 24px;
       font-size: 1.125rem;
       color: var(--ink-secondary);
       max-width: 52ch;
+    }
+
+    .hero-meta {
+      margin: 0 0 20px;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
     }
 
     .install-bar {
@@ -538,21 +562,45 @@
 
     .site-footer {
       border-top: 1px solid var(--hairline);
-      padding-block: 36px;
+      padding-top: 40px;
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
       font-size: 0.875rem;
       color: var(--ink-secondary);
     }
 
-    .footer-inner {
+    .footer-top {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px 24px;
+      gap: 16px 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .footer-version {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .footer-version:hover {
+      color: var(--ink);
     }
 
     .footer-links {
       display: flex;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 16px 20px;
     }
 
     .footer-links a {
@@ -562,6 +610,15 @@
 
     .footer-links a:hover {
       color: var(--ink);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      padding-top: 20px;
+      font-size: 0.8125rem;
     }
 
     .sr-only {
@@ -610,7 +667,7 @@
           </svg>
         </button>
       </div>
-      <div class="nav-menu" id="site-menu" role="dialog" aria-label="Menu" hidden>
+      <div class="nav-menu" id="site-menu" hidden>
         <nav class="nav-menu-panel" aria-label="Primary">
           <a href="#preview">Preview</a>
           <a href="#features">Capabilities</a>
@@ -626,6 +683,7 @@
       <div class="container">
         <h1>Fast, predictable output from day one.</h1>
         <p class="lead">Zero-dependency TypeScript utility built for Node.js, Bun, and edge runtimes.</p>
+        <p class="hero-meta">Node.js 18+ · Bun · Deno · Edge workers</p>
         <div class="install-bar">
           <code id="install-command">npm install tool-name</code>
           <button class="copy-button" type="button" data-copy-target="install-command">Copy</button>
@@ -633,7 +691,18 @@
         <span class="sr-only" id="copy-status" aria-live="polite"></span>
         <div class="actions">
           <a class="primary-cta" href="#preview">Get Started</a>
-          <a class="secondary-link" href="https://www.npmjs.com/package/tool-name" target="_blank" rel="noopener noreferrer">View on npm</a>
+          <a class="secondary-link" href="https://github.com/owner/repo" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a class="secondary-link" href="https://www.npmjs.com/package/tool-name" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M0 0v16h16V0H0zm13 13H8v-5H5v5H3V3h10v10z"/>
+            </svg>
+            <span>npm</span>
+          </a>
         </div>
       </div>
     </section>
@@ -697,11 +766,21 @@ const result = await run({ strict: true });</code></pre>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>v1.0.0 · MIT License · Built by rgdlr</span>
-      <div class="footer-links">
-        <a href="https://github.com/owner/repo" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.npmjs.com/package/tool-name" target="_blank" rel="noopener noreferrer">npm</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span>tool-name</span>
+          <a class="footer-version" href="https://github.com/owner/repo/releases" target="_blank" rel="noopener noreferrer">v1.0.0</a>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#preview">Docs</a>
+          <a href="https://github.com/owner/repo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.npmjs.com/package/tool-name" target="_blank" rel="noopener noreferrer">npm</a>
+          <a href="https://github.com/owner/repo/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>MIT License · Built by rgdlr</span>
       </div>
     </div>
   </footer>
