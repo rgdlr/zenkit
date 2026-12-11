@@ -18,7 +18,7 @@ Create cohesive, immediately recognizable landing pages across diverse projects�
 3. **Header & Adaptive Menu**: Sticky frosted-glass bar with project icon + wordmark on the left, primary link + menu button on the right (sheet on mobile, compact dropdown on desktop).
 4. **Hairline Rhythm**: Separate sections with `1px solid var(--hairline)` instead of alternating background bands or boxed cards.
 5. **Restrained Craft**:
-   - Start the hero directly with `<h1>` (no decorative pill badges above the headline); a subtle radial `--accent` flare (`~6–8%` opacity) behind the hero is allowed for depth.
+   - Start the hero directly with `<h1>` (no decorative pill badges above the headline); a subtle fixed circular `--accent` flare (`~16–22%` opacity) centered at the top is allowed for depth.
    - Write sharp, concise copy with strong verbs and concrete outcomes—cut filler headings, redundant text, and emojis.
    - Add `Copy` buttons and code blocks only for commands or snippets users genuinely copy.
    - Whenever **GitHub** or **npm** links are present in the **Header** or **Hero**, pair them with their inline SVG icons (`16px`, `aria-hidden="true"`).
@@ -28,7 +28,7 @@ Create cohesive, immediately recognizable landing pages across diverse projects�
 Keep common sections in this consistent order across landings, omitting optional blocks that do not apply to the project:
 
 1. **Header** *(required)*: Icon + wordmark, primary link (`GitHub` with icon or `Docs`), and adaptive menu.
-2. **Hero** *(required)*: Sharp `<h1>`, 1-line value proposition, optional 1-line requirements or compatibility strip, optional copyable install bar, 1 primary CTA, and secondary links (e.g. `Docs`, `GitHub`/`npm` with icons).
+2. **Hero** *(required)*: Sharp `<h1>`, 1-line value proposition, optional copyable install bar, 1 primary CTA, and secondary links (e.g. `Docs`, `GitHub`/`npm` with icons).
 3. **Visual / UI Showcase** *(optional)*: Real UI/TUI screenshot (optimized with explicit `width`/`height`), live demo, or terminal/code snippet in a `16px`-radius `.preview-frame`.
 4. **Capabilities** *(optional)*: Borderless 2–3 column grid (`4–6` concise items, optionally paired with `18px–20px` inline SVG icons).
 5. **Quick Start & Requirements** *(optional)*: Prerequisites (only if non-trivial) and `2–3` numbered steps (`01`, `02`, `03` in `tabular-nums`).

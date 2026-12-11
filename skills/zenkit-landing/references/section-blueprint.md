@@ -18,9 +18,8 @@ Keep every landing page scannable in under 10 seconds. Every word must earn its 
 - Right: primary link (e.g. `GitHub` with `16px` icon) + `44×44px` menu button opening an adaptive menu (sheet on mobile `< 768px`, compact `220px` dropdown on desktop `>= 768px`).
 
 ### Hero (Required)
-- Optional subtle radial `--accent` flare (`opacity: 0.06–0.08`, `pointer-events: none`) behind the hero.
-- Sharp `<h1>` + 1-line lead + optional 1-line requirements/runtime strip (e.g. `Node.js 18+ · macOS / Linux`).
-- Copyable `.install-bar` (when installed via terminal), 1 primary CTA, and secondary links (`Docs`, `GitHub`, `npm`—always pairing `GitHub` and `npm` with `16px` inline SVG icons).
+- Optional subtle fixed circular `--accent` flare (`opacity: 0.16–0.22`, `pointer-events: none`) centered at the top of the viewport (`50% 0%`).
+- Sharp `<h1>` + 1-line lead + copyable `.install-bar` (when installed via terminal), 1 primary CTA, and secondary links (`Docs`, `GitHub`, `npm`—always pairing `GitHub` and `npm` with `16px` inline SVG icons).
 
 ### Visual / UI Showcase (Optional)
 - If the tool has a UI/TUI, prefer a real optimized screenshot (`webp`/`png` with explicit `width`/`height` and `fetchpriority="high"` when LCP) inside `.preview-frame` (`border-radius: var(--radius-md)`, `1px solid var(--hairline-strong)`).
