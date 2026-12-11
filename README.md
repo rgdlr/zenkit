@@ -62,16 +62,21 @@ Claude Code native marketplace:
 
 | Pillar | Focus |
 | :--- | :--- |
-| **Craft & Structure** | Fixed centered containers (`720px` / `1080px`), mobile-first ergonomics (`min-height: 100dvh`), clean typography, `1px` hairlines, and no unnecessary boxed cards. |
+| **Craft & Structure** | Consistent centered containers (defaulting to `720px` / `1080px`, strict on landings), mobile-first ergonomics (`min-height: 100dvh`), clean typography, `1px` hairlines, and no unnecessary boxed cards. |
 | **Code Hygiene** | English-only codebase, zero explanatory comments, semantic HTML, **KISS**, and **SOLID** without premature abstractions. |
 | **Verifiable Quality** | Complete metadata, **WCAG AA** accessibility, **Core Web Vitals** (`LCP`, `INP`, `CLS`), static security audit, and final QA verification. |
 
 ## What's Included
 
+`zenkit` ships [`rules/AGENTS.md`](./rules/AGENTS.md) alongside **10 modular skills** covering UI, UX, landing pages, metadata, accessibility, performance, security, QA, READMEs, and commits.
+
+<details>
+<summary>Explore all 10 skills & global rules</summary>
+
 | Component | Responsibility | Reference |
 | :--- | :--- | :--- |
 | **Global Rules** | Code hygiene (English, zero narrative comments, semantics, KISS/SOLID) and proportional workflow order. | [`rules/AGENTS.md`](./rules/AGENTS.md) |
-| **`zenkit-ui`** | Uniform shell, fixed widths (`720px`/`1080px`), mobile-first ergonomics, subpages/menus, and adaptable design tokens. | [`SKILL.md`](./skills/zenkit-ui/SKILL.md) · [`tokens`](./skills/zenkit-ui/references/tokens-and-patterns.md) |
+| **`zenkit-ui`** | Uniform shell, consistent widths (defaulting to `720px`/`1080px`), mobile-first ergonomics, clean views, and adaptable design tokens. | [`SKILL.md`](./skills/zenkit-ui/SKILL.md) · [`tokens`](./skills/zenkit-ui/references/tokens-and-patterns.md) |
 | **`zenkit-landing`** | Recognizable dev-tool & npm package landing pages with canonical sections, adaptable `--accent`, and starter template. | [`SKILL.md`](./skills/zenkit-landing/SKILL.md) · [`blueprint`](./skills/zenkit-landing/references/section-blueprint.md) · [`template`](./skills/zenkit-landing/resources/landing-template.html) |
 | **`zenkit-ux`** | Instant feedback, calm states, perceived speed, double-submit prevention, and touch responsiveness. | [`SKILL.md`](./skills/zenkit-ux/SKILL.md) |
 | **`zenkit-metadata`** | `<html lang>`, viewport, per-route SEO, Open Graph, Twitter/X Cards, JSON-LD, and `1200×630` social previews. | [`SKILL.md`](./skills/zenkit-metadata/SKILL.md) |
@@ -79,24 +84,28 @@ Claude Code native marketplace:
 | **`zenkit-performance`** | `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, code splitting, responsive media, fonts, and caching. | [`SKILL.md`](./skills/zenkit-performance/SKILL.md) |
 | **`zenkit-audit`** | XSS prevention, CSP/security headers, CORS, safe external links, dependency audit, and zero-dependency static scanner. | [`SKILL.md`](./skills/zenkit-audit/SKILL.md) · [`quick-audit.sh`](./skills/zenkit-audit/scripts/quick-audit.sh) |
 | **`zenkit-verify`** | Final QA gate: clean build, zero console errors, responsive check (`375px` / `1280px`), light/dark themes, and interactive states. | [`SKILL.md`](./skills/zenkit-verify/SKILL.md) |
+| **`zenkit-readme`** | Compact, corporate-grade `README.md` structure with verified commands, quick start, and progressive disclosure. | [`SKILL.md`](./skills/zenkit-readme/SKILL.md) |
+| **`zenkit-commits`** | Clean, atomic commit messages following repository conventions and Conventional Commits without unnecessary noise. | [`SKILL.md`](./skills/zenkit-commits/SKILL.md) |
+
+</details>
 
 ## Workflow
 
 `zenkit` applies skills proportionally to the scope of work:
 
+- **Targeted UI or component edits**: `zenkit-ui` → `zenkit-ux` → `zenkit-accessibility`.
+- **New pages or production readiness**: `zenkit-ui` → `zenkit-ux` → `zenkit-metadata` → `zenkit-accessibility` → `zenkit-performance` → `zenkit-audit` → `zenkit-verify`.
+- **Landing pages**: start with `zenkit-landing`, then follow the full pipeline.
+
+<details>
+<summary>Pipeline diagram</summary>
+
 ```mermaid
-flowchart TD
-    A["zenkit-ui · Layout & tokens"] --> B["zenkit-ux · Flow & states"]
-    B --> C["zenkit-metadata · SEO & Open Graph"]
-    C --> D["zenkit-accessibility · WCAG AA & keyboard"]
-    D --> E["zenkit-performance · Core Web Vitals"]
-    E --> F["zenkit-audit · Security & sinks"]
-    F --> G["zenkit-verify · Build & final QA"]
+flowchart LR
+    A["ui"] --> B["ux"] --> C["metadata"] --> D["a11y"] --> E["perf"] --> F["audit"] --> G["verify"]
 ```
 
-- **Targeted UI or component edits**: `zenkit-ui` → `zenkit-ux` → `zenkit-accessibility`.
-- **New pages or production readiness**: full pipeline from `zenkit-ui` through `zenkit-verify`.
-- **Landing pages**: start with `zenkit-landing`, then follow the full pipeline.
+</details>
 
 <br />
 <br />
