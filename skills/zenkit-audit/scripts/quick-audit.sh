@@ -38,7 +38,7 @@ scan() {
 
 echo "Running zenkit quick-audit on: $TARGET"
 
-scan "Unsafe DOM / JS Sinks" '(innerHTML\s*=|dangerouslySetInnerHTML|document\.write\s*\(|\beval\s*\(|new Function\s*\()'
+scan "Unsafe DOM / JS Sinks" '(innerHTML\s*=|outerHTML\s*=|insertAdjacentHTML\s*\(|dangerouslySetInnerHTML|document\.write\s*\(|\beval\s*\(|new Function\s*\()'
 scan "Potential Hardcoded Secrets" '(sk_live_[0-9A-Za-z]+|AKIA[0-9A-Z]{16}|ghp_[0-9A-Za-z]{36}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)'
 scan "Disabled Pinch-to-Zoom" '(user-scalable\s*=\s*no|maximum-scale\s*=\s*1(\.0)?\b)'
 
@@ -47,7 +47,11 @@ if [[ -n "$BLANK_LINKS" ]]; then
   printf '\n[External Links Missing noopener]\n%s\n' "$BLANK_LINKS"
 fi
 
-IMG_NO_ALT="$(grep -rnE "${EXCLUDES[@]}" "${EXTENSIONS[@]}" '<img\b[^>]*>' "$TARGET" 2>/dev/null | grep -vE '\balt=' || true)"
+if command -v perl >/dev/null 2>&1; then
+  IMG_NO_ALT="$(grep -rlE "${EXCLUDES[@]}" "${EXTENSIONS[@]}" '<img\b' "$TARGET" 2>/dev/null | xargs -r env LC_ALL=C perl -0777 -ne 'while (/<img\b[^>]*>/gis) { my $tag = $&; if ($tag !~ /\balt\s*=/i) { my $line = 1 + (() = substr($_, 0, $-[0]) =~ /\n/g); $tag =~ s/\s+/ /g; print "$ARGV:$line:$tag\n"; } }' || true)"
+else
+  IMG_NO_ALT="$(grep -rnE "${EXCLUDES[@]}" "${EXTENSIONS[@]}" '<img\b[^>]*>' "$TARGET" 2>/dev/null | grep -vE '\balt=' || true)"
+fi
 if [[ -n "$IMG_NO_ALT" ]]; then
   printf '\n[Images Missing alt Attribute]\n%s\n' "$IMG_NO_ALT"
 fi

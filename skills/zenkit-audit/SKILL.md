@@ -13,7 +13,7 @@ Identify and eliminate common web security risks before shipping.
 ## Security Checklist
 
 1. **XSS & Injection**: Never inject unsanitized HTML (`innerHTML`, `dangerouslySetInnerHTML`, `document.write`); escape or sanitize untrusted data and validate URLs (`http:`/`https:` only, block `javascript:`).
-2. **Security Headers & CORS**: Enforce `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Strict-Transport-Security` (HTTPS). Never combine `Access-Control-Allow-Origin: *` with credentials.
+2. **Security Headers & CORS**: Verify or configure `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Strict-Transport-Security` (HTTPS) at the server/hosting layer when applicable. Never combine `Access-Control-Allow-Origin: *` with credentials.
 3. **External Links & Embeds**: Use `rel="noopener noreferrer"` on `target="_blank"` links and sandbox untrusted `<iframe>` embeds.
 4. **Client, Auth & Form Hygiene**: Never expose API secrets/private keys in client bundles; always enforce validation and authorization on the server; use proper `type` and `autocomplete` on inputs, `HttpOnly`/`Secure`/`SameSite` on session cookies, and CSRF protection on state-changing requests.
 5. **Dependencies**: Audit packages for known vulnerabilities (`npm audit` / `pnpm audit`) and remove unused dependencies.
