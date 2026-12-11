@@ -5,7 +5,7 @@
 <br />
 <br />
 
-**Minimalist AI agent plugin for high-craft web interfaces.**  
+**Minimalist AI agent plugin for high-craft web interfaces.**
 *Mobile-first*, calm aesthetics, English codebase without narrative comments, **KISS**, and **SOLID**.
 
 <p>
@@ -111,7 +111,6 @@ flowchart TD
 
 </details>
 
-<br />
 <br />
 
 <div align="center">
