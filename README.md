@@ -20,20 +20,14 @@
 
 ## Install
 
-**Full plugin** (skills + `AGENTS.md` rules, auto-detects installed agents):
+**Full plugin** (skills + rules):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/rgdlr/zenkit/main/install.sh | bash
 ```
 
-**Skills only** (works across compatible AI agents):
-
-```bash
-npx skills add rgdlr/zenkit
-```
-
 <details>
-<summary>More install options (project-only, specific agent, Claude Code)</summary>
+<summary>More plugin options (project-only, specific agent, Claude Code)</summary>
 
 Project-only install (auto-detects agents):
 
@@ -56,19 +50,25 @@ Claude Code native marketplace:
 
 </details>
 
+**Skills only** (any compatible agent):
+
+```bash
+npx skills add rgdlr/zenkit
+```
+
 ## Principles
 
-`zenkit` pairs always-on code hygiene rules with on-demand modular skills so every interface stays structurally consistent while adapting its visual identity to each project.
+Always-on code hygiene rules paired with modular skills—consistent structure, adaptable visual identity.
 
 | Pillar | Focus |
 | :--- | :--- |
-| **Craft & Structure** | Consistent centered containers (defaulting to `720px` / `1080px`, strict on landings), mobile-first ergonomics (`min-height: 100dvh`), clean typography, `1px` hairlines, and no unnecessary boxed cards. |
-| **Code Hygiene** | English-only codebase, zero explanatory comments, semantic HTML, **KISS**, and **SOLID** without premature abstractions. |
-| **Verifiable Quality** | Complete metadata, **WCAG AA** accessibility, **Core Web Vitals** (`LCP`, `INP`, `CLS`), static security audit, and final QA verification. |
+| **Craft & Structure** | `720px` / `1080px` containers (strict on landings), mobile-first layout, `1px` hairlines, minimal cards. |
+| **Code Hygiene** | English symbols, zero comments, semantic HTML, **KISS**, and **SOLID**. |
+| **Verifiable Quality** | SEO metadata, **WCAG AA**, **Core Web Vitals**, security scan, and final QA. |
 
 ## What's Included
 
-`zenkit` ships [`rules/AGENTS.md`](./rules/AGENTS.md) alongside **10 modular skills** covering UI, UX, landing pages, metadata, accessibility, performance, security, QA, READMEs, and commits.
+`10` modular skills + [`rules/AGENTS.md`](./rules/AGENTS.md).
 
 <details>
 <summary>Explore all 10 skills & global rules</summary>
