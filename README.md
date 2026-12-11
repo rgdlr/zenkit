@@ -20,16 +20,16 @@
 
 ## Install
 
-**Skills only** (works across compatible AI agents):
-
-```bash
-npx skills add rgdlr/zenkit
-```
-
 **Full plugin** (skills + `AGENTS.md` rules, auto-detects installed agents):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/rgdlr/zenkit/main/install.sh | bash
+```
+
+**Skills only** (works across compatible AI agents):
+
+```bash
+npx skills add rgdlr/zenkit
 ```
 
 <details>
