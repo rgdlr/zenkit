@@ -9,9 +9,8 @@
 *Mobile-first*, calm aesthetics, English codebase without narrative comments, **KISS**, and **SOLID**.
 
 <p>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-1d1d1f?style=flat-square" alt="MIT License" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-1d1d1f?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Plugin-Antigravity%20%7C%20Claude%20Code-0071e3?style=flat-square" alt="Antigravity & Claude Code Plugin" />
-  <img src="https://img.shields.io/badge/Layout-720px%20%7C%201080px-6e6e73?style=flat-square" alt="Fixed containers 720px / 1080px" />
   <img src="https://img.shields.io/badge/A11y-WCAG%20AA-1d1d1f?style=flat-square" alt="WCAG AA" />
   <img src="https://img.shields.io/badge/Web%20Vitals-LCP%20%7C%20INP%20%7C%20CLS-6e6e73?style=flat-square" alt="Core Web Vitals" />
 </p>
