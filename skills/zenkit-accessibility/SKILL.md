@@ -18,7 +18,7 @@ Make every interface usable by keyboard, screen reader, and assistive technology
 4. **Keyboard & Focus**:
    - Every interactive element must be reachable via `Tab` and operable via `Enter`/`Space`.
    - Never remove `:focus-visible` outlines without a clear high-contrast replacement.
-   - Trap focus inside open modals/sheets and restore focus to the trigger on close.
+   - Prefer native `<dialog>` (`showModal()`) for modals; when building custom modals/sheets, trap focus inside and restore focus to the trigger on close.
 5. **Structure & Contrast**: Maintain a single `<h1>` and sequential headings (`h1` → `h2` → `h3`), `4.5:1` minimum text contrast (`3:1` for large text/UI), and descriptive `alt` text (empty `alt=""` for decorative images).
 6. **Motion & Zoom**: Respect `prefers-reduced-motion` and never disable pinch-to-zoom (`user-scalable=no`).
 

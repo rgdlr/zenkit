@@ -13,15 +13,15 @@ Hit fast real-world load and runtime metrics using measurable targets.
 ## Targets (Core Web Vitals)
 
 - **LCP** `<= 2.5s`: Prioritize hero media (`fetchpriority="high"`), preload critical assets, avoid render-blocking CSS/JS.
-- **INP** `<= 200ms`: Minimize main-thread blocking, keep event handlers lean, defer non-urgent work, and animate only GPU-composited properties (`transform`, `opacity`).
+- **INP** `<= 200ms`: Minimize main-thread blocking, keep event handlers lean, offload heavy computation to Web Workers when needed, defer non-urgent work, and animate only GPU-composited properties (`transform`, `opacity`).
 - **CLS** `<= 0.1`: Always set explicit `width`/`height` or `aspect-ratio` on images/embeds; reserve space for dynamic content.
 
 ## Optimization Checklist
 
 1. **Images & Media**: Serve modern formats (`webp`/`avif`), responsive `srcset`, and `loading="lazy"` below the fold (never on the LCP image).
 2. **Fonts**: Use `font-display: swap` (or system fonts), subset glyphs, and avoid loading unused weights.
-3. **Bundles & Splitting**: Apply route-based code splitting, lazy-load heavy below-the-fold modules, tree-shake dependencies, and eliminate unused CSS/JS.
-4. **Third-Party & Network**: Defer non-critical scripts (`async`/`defer`), enable compression (`br`/`gzip`), use immutable cache headers for hashed assets, and preconnect only to critical origins.
+3. **Bundles & Splitting**: Apply route-based code splitting proportionally to app size (avoid over-splitting tiny bundles), lazy-load heavy below-the-fold modules, tree-shake dependencies, and eliminate unused CSS/JS.
+4. **Third-Party & Network**: Defer non-critical scripts (`async`/`defer`), preconnect only to critical origins, and configure compression (`br`/`gzip`) plus immutable cache headers for hashed assets at the server/CDN layer.
 
 ## Workflow
 

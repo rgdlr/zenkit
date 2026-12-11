@@ -12,9 +12,9 @@ Make every interaction feel immediate, predictable, and effortless.
 
 ## Principles
 
-1. **Instant Feedback**: Acknowledge actions immediately with subtle state changes, optimistic updates, or quiet progress indicators—never leave the user guessing.
-2. **Calm States**: Keep loading, empty, and error states understated, clear, and actionable (e.g., inline retry or next step, no alarmist banners).
-3. **Perceived Speed**: Use calm skeletons instead of blocking spinners, optimistic updates for reversible actions, and intent-based prefetching for likely next views.
+1. **Instant Feedback & Heavy Tasks**: Acknowledge actions immediately with subtle state changes or quiet progress indicators—never leave the user guessing. For heavy or long-running actions, show clear loading feedback and offload intensive client-side work to Web Workers when needed to keep the UI responsive.
+2. **Calm States (Loading, Empty, Error)**: Design explicit, understated, and actionable loading, empty, and error states (e.g., calm skeletons or inline progress, helpful empty-state guidance, and inline retry or next steps instead of alarmist banners).
+3. **Perceived Speed**: Prefer calm skeletons over blocking spinners, and apply optimistic updates or intent-based prefetching when applicable to async or multi-view flows.
 4. **Frictionless Input**: Validate inline on blur/submit (not prematurely), preserve user input on errors, prevent double submits (`disabled`/pending state), and support `Escape`/backdrop dismissal on overlays.
 5. **Touch & Context**: Keep scroll position, filter state, and focus stable across updates; set `overscroll-behavior: contain` on modals/sheets and never hide essential actions behind `:hover`.
 

@@ -1,8 +1,8 @@
 # Design Tokens & Patterns
 
-Use `--container-sm` and `--container-lg` strictly across all pages. Treat palette, typography, scale, and motion tokens as adaptable defaults.
+Default to `--container-sm` and `--container-lg` for a consistent shell (strictly enforced on tool landing pages via `zenkit-landing`; adaptable when an app requires full-bleed or an existing design system). Treat palette, typography, scale, and motion tokens as adaptable defaults.
 
-## Fixed Layout Tokens (Strict)
+## Default Layout Tokens
 
 ```css
 :root {
