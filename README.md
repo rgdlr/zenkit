@@ -100,8 +100,13 @@ Always-on code hygiene rules paired with modular skills—consistent structure, 
 <summary>Pipeline diagram</summary>
 
 ```mermaid
-flowchart LR
-    A["ui"] --> B["ux"] --> C["metadata"] --> D["a11y"] --> E["perf"] --> F["audit"] --> G["verify"]
+flowchart TD
+    A["zenkit-ui · Layout & tokens"] --> B["zenkit-ux · Flow & states"]
+    B --> C["zenkit-metadata · SEO & Open Graph"]
+    C --> D["zenkit-accessibility · WCAG AA & keyboard"]
+    D --> E["zenkit-performance · Core Web Vitals"]
+    E --> F["zenkit-audit · Security & sinks"]
+    F --> G["zenkit-verify · Build & final QA"]
 ```
 
 </details>
